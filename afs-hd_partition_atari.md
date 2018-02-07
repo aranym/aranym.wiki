@@ -11,6 +11,10 @@ We could use several Atari Hard Disk drivers:
 
 The question is, **which ones work with ARAnyM?**
 
+Note that, when using EmuTOS exclusively, it has a builtin driver,
+and you don't need to install one. You still need some software
+to partition your drive, though.
+
 ## Atari HDX 5.04 ##
 
 I got one error message when going to menu Disk->Partition, and ARAnyM
