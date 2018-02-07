@@ -1,4 +1,4 @@
-# ARAnyM confguration (1) #
+# ARAnyM configuration (1) #
 
 This article is very different from previous articles. It describes all
 important options of ARAnyM configure script. Thanks the script we can

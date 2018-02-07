@@ -73,6 +73,7 @@ no JIT, and using MMU slows down the m68k emulation a lot) and Lilo
 
 [[Linux/m68k configuration|afs-setup_linux]]
 
+<a name="floppy"></a>
 ## Create and setup a floppy disk image ##
 
 If your system does not have a floppy drive, or the direct floppy usage
@@ -93,6 +94,7 @@ Under Windows you can use
 [![WWW](www.png) VFD](http://chitchat.at.infoseek.co.jp/vmware/vfd.html) to create and
 mount floppy images like normal drives.
 
+<a name="ide_emulation"></a>
 ## Create and setup a hard disk image (IDE emulation) ##
 
 I won't explain how to use a real hard disk from your old Atari
@@ -109,6 +111,7 @@ make it using TOS.
 
 [[Create and format ext2 filesystem in a disk image|afs-partition]]
 
+<a name="drivers"></a>
 ## ARAnyM specific drivers ##
 
 Now that you have a big hard disk image you can use and boot from, it
@@ -148,6 +151,7 @@ before the MiNT kernel if present.
 
 [[GEM Clipboard Integration|gem_clipbrd]]
 
+<a name="mint"></a>
 ## MiNT setup ##
 
 MiNT is an open source multitasking kernel for Atari systems. It

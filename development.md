@@ -29,8 +29,8 @@ Note: if you fetch the source code from CVS you must run ''./autogen.sh'' in the
 ## Configuring the project ##
 
   * [[ARAnyM compile-time configuration|compilation]]
-  * [[ARAnyM confguration (1)|aranym_configure_1]]
-  * [[ARAnyM confguration (2)|aranym_configure_2]]
+  * [[ARAnyM configuration (1)|aranym_configure_1]]
+  * [[ARAnyM configuration (2)|aranym_configure_2]]
 
 
 

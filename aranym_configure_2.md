@@ -1,4 +1,4 @@
-# ARAnyM confguration (2) #
+# ARAnyM configuration (2) #
 
 In the previous talkative part of this series I described some first
 parameters of ARAnyM configure script. After a few weeks I wrote the
