@@ -1270,6 +1270,10 @@ Create ''/etc/udev/rules.d/60-aranym-usb.rules'' and add the following content:
   SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", GROUP="aranymusers", MODE="0660"
 ```
 
+### USB on windows ###
+Following are tested on Windows 10, other Windows version may differ somewhat.
+
+If you only see your USB keyboard and USB mouse on the Aranym USB dialog and cannot see other USB devices, you may need to "replace" the default libusb drivers with "WinUSB" drivers. This can be done with a tool called Zadig [![WWW](www.png) https://zadig.akeo.ie/]
 
 ## OpenGL rendering for Atari applications (Linux only atm) ##
 
