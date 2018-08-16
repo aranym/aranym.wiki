@@ -1279,7 +1279,7 @@ Run Zadig directly, there is no installation for it. You may need to select _Dis
 
 Repeat for each USB devices that you want to be available in Aranym.
 
-You do not need to reboot Aranym, you will see the USB devices immediately when you refresh the list (GET device button).
+You do not need to reboot Aranym, you will see the USB devices immediately when you refresh the list (GET device button) on the Aranym USB dialog.
 
 Note: For USB device that are multi-function like printer with scanner, Zadig may display the devices as Device_0, Device_1, Device_2 .... To suss out the device number allocation, go to _Advance mode_ so that you can see the log details. You will be able to find in the log listing the device names to device number. Once you found this, you may edit the name of the device (in the pulldown menu) to something easier to remember.
 
