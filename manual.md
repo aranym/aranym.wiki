@@ -1422,7 +1422,7 @@ modify your config file:
 ```
 
 Visit
-[![WWW](www.png) this site](http://ftp.de.debian.org/debian/dists/woody/main/disks-m68k/current/atari/)
+[![WWW](www.png) this site](http://archive.debian.org/debian/dists/woody/main/disks-m68k/current/atari/)
 for linux.bin (kernel image) and root.bin (ramdisk image).
 
 ### installation of Debian Sarge ###
@@ -1436,10 +1436,10 @@ modify your config file:
   Args = root=/dev/ram load_ramdisk=1 ramdisk_size=13000 stram_swap=0 debug debug=par console=tty0 video=atafb:vga2 debian-installer/framebuffer=false
 ```
 
-Visit [![WWW](www.png) this site](http://ftp.debian.org/dists/sarge/main/installer-m68k/current/images/kernels/)
+Visit [![WWW](www.png) this site](http://archive.debian.org/debian/dists/sarge/main/installer-m68k/current/images/kernels/)
 for linux kernel images (vmlinuz-2.2.25-atari or vmlinuz-2.4.27-atari).
 
-Visit [![WWW](www.png) this site](http://ftp.debian.org/dists/sarge/main/installer-m68k/current/images/nativehd/)
+Visit [![WWW](www.png) this site](http://archive.debian.org/debian/dists/sarge/main/installer-m68k/current/images/nativehd/)
 for ramdisk images (initrd22.gz or initrd.gz).
 
 With correct config file you simply start "aranym-mmu -l -N" and that's it.
