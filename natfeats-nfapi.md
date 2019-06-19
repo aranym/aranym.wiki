@@ -43,3 +43,5 @@ they provide.
 [[NF_SCSIDRV|natfeats-nfapi-nf_scsidrv]]
 
 [[HOSTEXEC|natfeats-nfapi-hostexec]]
+
+[[NF_CONFIG|natfeats-nfapi-config]]

@@ -52,6 +52,7 @@
       * [[USBHOST|natfeats-nfapi-usbhost]]
       * [[NF_SCSIDRV|natfeats-nfapi-nf_scsidrv]]
       * [[HOSTEXEC|natfeats-nfapi-hostexec]]
+      * [[NF_CONFIG|natfeats-nfapi-config]]
     * [[Native Feature Development Guide|natfeats-example]]
   * [[Speed tests|speedtest]]
   * [[Articles from aranym.xylab|aranym_xylab_articles]]
