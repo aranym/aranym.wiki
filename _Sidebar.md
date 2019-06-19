@@ -37,6 +37,7 @@
       * [[NF_VERSION|natfeats-nfapi-nf_version]]
       * [[NF_STDERR|natfeats-nfapi-nf_stderr]]
       * [[NF_SHUTDOWN|natfeats-nfapi-nf_shutdown]]
+      * [[NF_EXIT|natfeats-nfapi-nf_exit]]
       * [[BOOTSTRAP|natfeats-nfapi-bootstrap]]
       * [[DEBUGPRINTF|natfeats-nfapi-debugprintf]]
       * [[XHDI|natfeats-nfapi-xhdi]]

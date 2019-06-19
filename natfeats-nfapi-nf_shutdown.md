@@ -37,3 +37,10 @@ interaction.
 Poweroff the machine, with no user
 interaction. Usually the same as shutdown().
 
+```
+  sub-id >3 - supervisor mode only
+```
+Unknown sub-ids will return an code of 0. Note that
+all other functions will not return to the caller,
+so the pure fact that the function returns already
+indicates an error.
