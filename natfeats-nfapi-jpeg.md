@@ -6,7 +6,7 @@ a small, resident program (nfjpeg.prg) that must be run from the AUTO folder.
 The program installs a cookie with the name '_JPD' that points to a
 [JPGDDRV_STRUCT](https://github.com/aranym/aranym/blob/ba95d431ac82ba2bf0cd266e0580a6dd817f68bb/atari/nfjpeg/jpgdh.h#L120)
 
-This interface is compatible to the one used by the Brainstrom DSP jpeg
+This interface is compatible to the one used by the Brainstorm DSP jpeg
 decoder.
 
 
