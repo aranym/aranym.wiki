@@ -42,12 +42,24 @@ ARAnyM will currently support the following values:
   - '_JIF' (r/w)
     Whether JIT compilation of FPU instructions is supported and active.
     Changing this parameter requires a restart of the emulator.
+  - '_DSP' (r/w)
+    Whether DSP emulation is supported and active.
+    Currently cannot be changed at runtime in ARAnyM.
+  - '_MEM' (r/w)
+    The amount of configured ST-RAM, in Megabytes.
+    Changing this parameter requires a restart of the emulator.
+    (cannot be changed in ARAnyM)
   - '_RAM' (r/w)
     The amount of configured TT-RAM, in Megabytes.
     Changing this parameter requires a restart of the emulator.
   - '_GMT' (r/w)
     Whether gmtime or localtime is in use.
+  - '_GMO' (r/o)
+    The timezone offset of the host (in seconds east of GMT),
+    for the current local time.
   - '_MCH' (r/w)
+    The value for the cookie of the same name (for TOS 4.04 only)
+  - '_AKP' (r/w)
     The value for the cookie of the same name (for TOS 4.04 only)
 
 Possible error returns:
@@ -73,7 +85,20 @@ Possible error returns:
    - -37 Invalid handle (ID is not ASCII)
 
 ```
-  sub-ID >2
+  sub-ID 3 - user allowed
+  long GetNames(unsigned long args[2]);
+```
+
+List user defined names & values. ARGS must point to an array of
+two 32bit integer values. On entry, the first element must contain
+0 (for the first call), or the ID of the last name found.
+On return, the first element will be updated with next the name found,
+and the second element will contain its value. Returns a negative error
+code, if no more values are found.
+
+
+```
+  sub-ID >3
 ```
 
 Unknown sub-ids will return an error code of -32 (invalid function number)
