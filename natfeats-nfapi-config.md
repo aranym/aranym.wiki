@@ -1,6 +1,6 @@
 ### "NF_CONFIG" ###
 
-This is a proposal only, and not implemented yet.
+This feature has been implemenent on Jul 14, 2019.
 
 The goal of this extension is to allow emulated systems (eg. EmuTOS)
 to query certain configuration parameters, and to store some own
@@ -35,7 +35,6 @@ ARAnyM will currently support the following values:
   - '_MMU' (r/o)
     Whether MMU is emulated. Note that this only depends on
     the type of executable being used, and cannot be changed at runtime.
-    This value can also be queried by the BOOTSTRAP NatFeat, sub-function #3.
   - '_JIT' (r/w)
     Whether JIT compilation of CPU instructions is supported and active.
     Changing this parameter requires a restart of the emulator.
