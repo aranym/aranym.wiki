@@ -1026,14 +1026,11 @@ In MS Windows ARAnyM provides TAP-Win32 based networking. It can
 provide the point-to-point or bridged networking just like Linux's one.
 I didn't hear about ARP-Proxy for Windows so far though.
 
-It is required to install the Win32-TAP network driver. You can
-download the coLinux installer from
-[![WWW](www.png) colinux download page](http://prdownloads.sourceforge.net/colinux/coLinux-0.6.2.exe?download) and install just the TAP driver using custom
-setup.
+It is required to install the Win32-TAP network driver. You can download the OpenVPN installer from [![WWW](www.png) OpenVPN download page](https://openvpn.net/community-downloads). Just make sure the TAP driver is installed (it is by default).
 
-It is a good idea to rename the virtual TAP network adapter (in Control
-Panel > Network Connections) and call it ''tap0'' for compatibility
-reasons.
+It is a good idea to rename the virtual TAP network adapter (in Control Panel > Network Connections) and call it ''tap0'' for compatibility reasons.
+
+**IMPORTANT**: At least on Windows 10 it is mandatory to set `Media Status` in `TAP-Windows Adapter V9 Properties` (found in `Advanced` tab) to "Always Connected" otherwise ARAnyM wont see the interface!
 
 #### Point-to-point ####
 
@@ -1052,8 +1049,7 @@ Then in the ARANYM config file put an entry like this:
   Netmask = 255.255.255.0
 ```
 
-Tunnel is the name of the TAP device as shown in the control panel /
-network connections.
+Tunnel is the name of the TAP device as shown in the control panel / network connections. This allows you to connect to the ARAnyM instance via SSH from your Windows machine.
 
 #### Internet Connection Sharing (masquerading or NAT) ####
 
