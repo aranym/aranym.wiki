@@ -44,13 +44,14 @@ This is a really simple driver. It relies on the TAP-Win32 driver available in [
 
 ## Mac OS X
 
-This flavour has to be activated by `./configure` option `--enable-bpf-ethernet`. It uses the Mac OS X built-in Berkley Packet Filter, therefore you won't need to install any other additional drivers. Currently this is the default driver to be used for MacAranym.
+This flavour has to be activated by `./configure` option `--enable-bpf-ethernet`. It uses the Mac OS X built-in Berkeley Packet Filter, therefore you won't need to install any other additional drivers. Currently this is the default driver to be used for MacAranym.
 
-This driver has the richest configuration option. Except mandatory `bridge` type (`ptp` is rejected) one can add following strings after it:
-- `debug` -- add debugging messages
-- `nofilter`
-- (in case `nofilter` is *not* used) `mcast`
-- (in case `nofilter` is *not* used) `ip`
+This driver has the richest configuration option. Except mandatory `bridge` type (`ptp` is rejected) one can add **one** of the following strings after it:
+- `nofilter` -- disable built-in MAC address based packet filter completely. Use only for debugging purposes, can lead to memory leaks.
+- `mcast` -- enable multicast MAC address based filtering to pass multicast packets to the Atari side.
+- `ip` -- enable IP address based filtering to pass ARP and IP packets to the Atari side.
+
+Apart from that one can add `debug` string to the type to add debugging messages to console output.
 
 Apart from that, it calls an executable called `bpf_helper` which once again must be owned by `root` with the setuid bit set.
 
@@ -59,3 +60,19 @@ Apart from that, it calls an executable called `bpf_helper` which once again mus
 Similarly as Cygwin, it relies on the [TUN/TAP driver for Mac OS X](http://tuntaposx.sourceforge.net). It supports only `ptp` type (or to be precise, rejects `bridge` type) and similarly to Linux, it calls a script called `aratapif.sh`. Unsurprisingly, it does the same job as Linux's `aratapif` (actually except calling `ifconfig` it does also a bit more) and I would assume it has comply to the same restrictions (`root` owner and active setuid bit).
 
 Due to the TUN/TAP driver's deprecated status I would assume this is the reason why this flavour is not used anymore.
+
+# Ethernet connection setup
+
+As seen in the previous chapter, one can guess that there are at least two main ways how to connect ARAnyM to your LAN: `ptp` (point to point) and `bridge`. I'll try to explain the basic difference between them and how it all together works.
+
+## Link layer
+
+Except for the Mac OS X target, the heart of ARAnyM's network functionality is so called [TUN/TAP](https://en.wikipedia.org/wiki/TUN/TAP) driver. For ARAnyM's purposes we use the latter (TAP), i.e. tunnelling ethernet (IP layer 2) frames to a user-space program, in our case ARAnyM.
+
+So how does it work? We basically create a tunnel from a real network interface (like `eth0` in Linux) via this TAP interface (like `tap0`) to ARAnyM. So any frame sent to `eth0` also goes to ARAnyM.
+
+ARAnyM doesn't announce its MAC address (specified in the configuration file) to the TAP driver. The filtering is happening on the client OS (Atari) side -- i.e. ethernet frames for ARAnyM MAC address are accepted, otherwise discarded. Same for the host OS (Linux/Windows) side -- ethernet frames for ARAnyM are simply discarded. Mac OS X target has its own packet filter so it works differently and in cooperation with ARAnyM.
+
+## Network layer
+
+OK, so physical transfer has been taken care of, we can send/receive low-level packets (ethernet frames) to and from ARAnyM. What's missing? Creation of IP packets, i.e. we must be able to put ARAnyM's IP address into the game otherwise the client's TCP/IP stack (think [FreeMiNT](https://freemint.github.io/) or [STinG](https://github.com/th-otto/STinG)) couldn't work properly.
