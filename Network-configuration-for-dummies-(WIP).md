@@ -52,6 +52,8 @@ This driver has the richest configuration option. Except mandatory `bridge` type
 - (in case `nofilter` is *not* used) `mcast`
 - (in case `nofilter` is *not* used) `ip`
 
+Apart from that, it calls an executable called `bpf_helper` which once again must be owned by `root` with the setuid bit set.
+
 ## Darwin
 
 Similarly as Cygwin, it relies on the [TUN/TAP driver for Mac OS X](http://tuntaposx.sourceforge.net). It supports only `ptp` type (or to be precise, rejects `bridge` type) and similarly to Linux, it calls a script called `aratapif.sh`. Unsurprisingly, it does the same job as Linux's `aratapif` (actually except calling `ifconfig` it does also a bit more) and I would assume it has comply to the same restrictions (`root` owner and active setuid bit).
