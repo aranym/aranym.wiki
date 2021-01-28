@@ -76,3 +76,5 @@ ARAnyM doesn't announce its MAC address (specified in the configuration file) to
 ## Network layer
 
 OK, so physical transfer has been taken care of, we can send/receive low-level packets (ethernet frames) to and from ARAnyM. What's missing? Creation of IP packets, i.e. we must be able to put ARAnyM's IP address into the game otherwise the client's TCP/IP stack (think [FreeMiNT](https://freemint.github.io/) or [STinG](https://github.com/th-otto/STinG)) couldn't work properly.
+
+So what do we do here is that we create some kind of mini-network consisting of only two nodes - our host (Linux/Windows) IP and client (Atari) IP. Atari IP is set in ARAnyM configuration file (and later in the Atari OS, they must match!), host IP is set in the TAP interface's network properties. Same for the subnet mask.
