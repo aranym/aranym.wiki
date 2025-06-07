@@ -572,7 +572,7 @@ working with it:
   [PARTITION0]
   Path = /tmp/mydisk.img
   Present = Yes
-  PartID = $6
+  PartID = BGM
   ByteSwap = Yes
   ReadOnly = No
 ```
@@ -581,9 +581,13 @@ and now you can start ARAnyM with EmuTOS (and FreeMiNT) and access this
 new drive. Plain TOS doesn't support it (yet), unfortunately.
 
 You could of course format the mydisk.img with a different filesystem,
-use "mke2fs" for ext2 (and change the PartID to $83). Or, you could
-even format it with Atari GEMDOS filesystem using "mkdosfs -A"
-(changing the PartID to "BGM").
+use "mke2fs" for ext2 (and change the PartID to $83).
+
+Please note that from EmuTOS point of view it doesn't matter whether you
+create the disk's filesystem via `mkdosfs` or `mkdosfs -A`, the important
+thing is to specify the partition id as `BGM` in both cases. This is because
+ARAnyM serves DOS FAT16 partitions with Atari root sector instead of DOS MBR and
+since EmuTOS 1.1 this is not considered a valid combination.
 
 And last but not least - you could access selected partitions on your
 real harddrive this way. Just set the Path to /dev/hda2, for example
